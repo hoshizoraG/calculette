@@ -1,0 +1,185 @@
+/* --- 1. Reset Global et Fond Animé --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Le fond dégradé qui bouge */
+    background: linear-gradient(135deg, #ff00c3, #00fffb, #ffc400, #ff0055);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* L'animation du fond */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- 2. La Carte de la Calculatrice (Glassmorphism) --- */
+.calculator-container {
+    max-width: 400px;
+    width: 90%;
+    padding: 2.5rem;
+    
+    /* L'effet de verre */
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px); /* Pour Safari */
+    
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    
+    /* Animation d'apparition */
+    transform: scale(0.95);
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 1rem 0;
+}
+
+/* --- 3. Les Champs de Saisie (Valeurs) --- */
+.input-group {
+    margin-bottom: 1rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.input-group input[type="text"]::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input[type="text"]:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* --- 4. Les Boutons Radio (Opérations) --- */
+.operations-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 colonnes */
+    gap: 10px;
+    margin: 1.5rem 0;
+}
+
+/* On cache la vraie boule radio */
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+/* On style le <span> qui est devenu notre bouton */
+.radio-label span {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Effet au survol */
+.radio-label span:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Effet quand le bouton est SÉLECTIONNÉ */
+.radio-label input[type="radio"]:checked + span {
+    background: white;
+    color: #1f2023;
+    font-weight: 600;
+    border-color: white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* --- 5. Le Bouton "Calculer" --- */
+input[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #1f2023;
+    background: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+input[type="submit"]:hover {
+    background: #f0f0f0;
+    transform: translateY(-2px); /* Effet de soulèvement */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* --- 6. La Boîte de Résultat --- */
+.result-box {
+    margin-top: 1.5rem;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1rem;
+    min-height: 50px; /* Pour garder la taille même vide */
+    line-height: 1.4;
+}
+
+.result-box b {
+    font-size: 1.3rem;
+    color: #00fffb; /* Couleur "tah ouf" */
+    text-shadow: 0 0 8px rgba(0, 255, 251, 0.7);
+}
